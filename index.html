@@ -134,11 +134,57 @@
       88%  { opacity: var(--peak-opacity); }
       100% { transform: translateY(-105vh) translateX(var(--drift)) rotate(var(--spin)); opacity: 0; }
     }
+    #root:not(:empty) ~ .areas-served { display: block; }
+    .areas-served {
+      display: none;
+      position: relative;
+      z-index: 1;
+      background: #1a1a1a;
+      border-top: 1px solid rgba(196, 162, 101, 0.1);
+      padding: 2rem 1.5rem 2.5rem;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .areas-served h2 {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #C4A265;
+      margin-bottom: 0.75rem;
+    }
+    .areas-served ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.5rem;
+    }
+    .areas-served a {
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #d4cfc7;
+      padding: 0.35rem 0;
+      display: inline-block;
+    }
+    .areas-served a:hover { color: #C4A265; }
+    .areas-served a:focus-visible { outline: 2px solid #D4B87A; outline-offset: 3px; }
   </style>
   </head>
   <body>
     <div id="root"></div>
     <div id="musical-notes-canvas" aria-hidden="true"></div>
+    <nav class="areas-served" aria-label="Areas we serve">
+      <h2>Areas we serve</h2>
+      <ul>
+        <li><a href="/piano-lessons-beverly-ma/">Piano lessons in Beverly, MA</a></li>
+        <li><a href="/piano-lessons-salem-ma/">Piano lessons in Salem, MA</a></li>
+        <li><a href="/piano-lessons-peabody-ma/">Piano lessons in Peabody, MA</a></li>
+        <li><a href="/piano-lessons-danvers-ma/">Piano lessons in Danvers, MA</a></li>
+        <li><a href="/piano-lessons-marblehead-ma/">Piano lessons in Marblehead, MA</a></li>
+        <li><a href="/piano-lessons-swampscott-ma/">Piano lessons in Swampscott, MA</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </nav>
     <script>
       (function() {
         const symbols = ['♩','♪','♫','♬','𝄞','♩','♪','♫'];
