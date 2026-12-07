@@ -111,6 +111,7 @@
 
     <script type="module" crossorigin src="/assets/index-DFBCtdiB.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-aQ_yEBsw.css">
+    <link rel="stylesheet" href="/gallery/gallery.css">
   <style>
     #musical-notes-canvas {
       position: fixed;
@@ -138,6 +139,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Photos teaser: static markup; /gallery/home-photos.js moves it in after the Results section -->
+    <section id="photos" class="ims-photos">
+      <div class="ims-wrap">
+        <span class="ims-eyebrow">Recitals &amp; Lessons</span>
+        <h2 class="ims-title">Photos</h2>
+        <p class="ims-intro">A look at student recitals, the hall with its grand pianos, and lessons at the studio.</p>
+        <div class="ims-strip">
+          <a href="/gallery/"><img src="/assets/gallery/gallery-01-thumb.webp" width="600" height="450" loading="lazy" decoding="async" alt="Young students gathered around their piano teacher on the recital stage" /></a>
+          <a href="/gallery/"><img src="/assets/gallery/gallery-02-thumb.webp" width="600" height="450" loading="lazy" decoding="async" alt="Students and families posing together beside a grand piano after a recital" /></a>
+          <a href="/gallery/"><img src="/assets/gallery/gallery-03-thumb.webp" width="600" height="450" loading="lazy" decoding="async" alt="Large group of students posing together on the recital stage" /></a>
+          <a href="/gallery/"><img src="/assets/gallery/gallery-04-thumb.webp" width="600" height="450" loading="lazy" decoding="async" alt="Students in holiday outfits lined up on the recital stage" /></a>
+          <a href="/gallery/"><img src="/assets/gallery/gallery-05-thumb.webp" width="600" height="450" loading="lazy" decoding="async" alt="Students standing in a row on stage in front of a stained-glass window" /></a>
+          <a href="/gallery/"><img src="/assets/gallery/gallery-06-thumb.webp" width="450" height="600" loading="lazy" decoding="async" alt="Group of students in dresses and dress shirts posing in the recital hall" /></a>
+        </div>
+        <a class="ims-btn" href="/gallery/">See all photos</a>
+      </div>
+    </section>
+    <script src="/gallery/home-photos.js" defer></script>
     <div id="musical-notes-canvas" aria-hidden="true"></div>
     <script>
       (function() {

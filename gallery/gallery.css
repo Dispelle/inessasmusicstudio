@@ -1,0 +1,180 @@
+/* Styles for /gallery/ and the homepage Photos teaser.
+   Colors, type and spacing are copied from the homepage bundle so both match it. */
+
+/* ---------- Homepage Photos teaser + shared pieces ---------- */
+.ims-photos { background: #FAF7F2; padding: 6rem 0; text-align: center; }
+.ims-wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+.ims-eyebrow {
+  display: inline-block; font: 500 0.75rem/1rem 'DM Sans', sans-serif;
+  letter-spacing: 0.3em; text-transform: uppercase; color: #C4A265;
+}
+/* darker gold on the ivory band: #C4A265 is only 2.3:1 there */
+.ims-photos .ims-eyebrow { color: #7A6230; }
+.ims-title {
+  margin: 0; font: 400 1.875rem/1.25 'Playfair Display', serif; color: #1a1a1a;
+}
+.ims-title em { font-style: italic; color: #C4A265; }
+.ims-intro {
+  max-width: 36rem; margin: 1.5rem auto 0; font: 400 1rem/1.625 'DM Sans', sans-serif;
+  color: #6B6058; /* darker than the site's #8A7E74 so it passes AA on ivory */
+}
+.ims-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 3.5rem; }
+.ims-strip a, .gp-grid a {
+  display: block; overflow: hidden; border-radius: 0.125rem; background: #E9E2D6;
+}
+.ims-strip a { aspect-ratio: 4 / 3; }
+.ims-strip img, .gp-grid img {
+  display: block; width: 100%; height: 100%; max-width: none; object-fit: cover;
+}
+.ims-strip a:focus-visible, .gp-grid a:focus-visible, .ims-btn:focus-visible {
+  outline: 3px solid #1a1a1a; outline-offset: 3px;
+}
+.ims-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: 2.5rem; padding: 1rem 2rem; border-radius: 0.125rem;
+  font: 500 0.875rem/1.25rem 'DM Sans', sans-serif; letter-spacing: 0.15em;
+  text-transform: uppercase; text-decoration: none; color: #fff; background: #1a1a1a;
+}
+.ims-btn-gold { background: linear-gradient(135deg, #C4A265, #D4B87A); }
+
+@media (min-width: 640px) {
+  .ims-photos { padding: 8rem 0; }
+  .ims-wrap { padding: 0 2.5rem; }
+  .ims-title { font-size: 2.25rem; }
+  .ims-strip { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+}
+@media (min-width: 1024px) {
+  .ims-title { font-size: 3rem; }
+}
+
+/* ---------- Gallery page ---------- */
+.gp, .gp * { box-sizing: border-box; }
+.gp { margin: 0; background: #1a1a1a; font-family: 'DM Sans', sans-serif; }
+.gp ::selection { background: #C4A26540; color: #FAF7F2; }
+.gp a:focus-visible, .gp button:focus-visible { outline: 2px solid #D4B87A; outline-offset: 3px; }
+
+.gp-skip { position: absolute; left: -999px; }
+.gp-skip:focus { left: 1rem; top: 1rem; z-index: 60; padding: 0.5rem 1rem; background: #FAF7F2; color: #1a1a1a; }
+
+.gp-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  background: rgba(26, 26, 26, 0.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid #C4A26518;
+}
+html:not(.js) .gp-nav { position: static; } /* without JS the menu is always open, so don't pin it */
+.gp-nav-in {
+  max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+}
+.gp-brand { display: flex; align-items: center; gap: 0.75rem; height: 5rem; text-decoration: none; }
+.gp-brand b { display: block; font: 400 1.125rem/1.75rem 'Playfair Display', serif; letter-spacing: 0.025em; color: #FAF7F2; }
+.gp-brand i { display: block; font: 400 10px/1.5 'DM Sans', sans-serif; letter-spacing: 0.35em; text-transform: uppercase; color: #C4A265; }
+.gp-burger {
+  display: none; width: 2.75rem; height: 2.75rem; margin-right: -0.625rem; padding: 0;
+  border: 0; background: none; cursor: pointer;
+}
+.js .gp-burger { display: block; }
+.gp-burger span { display: block; width: 1.5rem; height: 1px; margin: 6px auto; background: #C4A265; }
+.gp-menu { flex-basis: 100%; padding-bottom: 2rem; }
+.js .gp-nav:not(.open) .gp-menu { display: none; }
+.gp-menu a {
+  display: block; padding: 0.5rem 0; margin-top: 1rem;
+  font-size: 0.875rem; line-height: 1.25rem; letter-spacing: 0.2em;
+  text-transform: uppercase; text-decoration: none; color: #8A7E74;
+}
+.gp-menu a:first-child { margin-top: 0; }
+.gp-menu a:hover, .gp-menu a[aria-current] { color: #C4A265; }
+.gp-menu .gp-cta {
+  margin-top: 1rem; padding: 1rem 2rem; text-align: center; border-radius: 0.125rem;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; color: #fff;
+  background: linear-gradient(135deg, #C4A265, #D4B87A);
+}
+.gp-menu .gp-cta:hover { color: #fff; }
+
+.gp-hero { padding: 9rem 0 4rem; text-align: center; }
+.gp-hero .ims-title { color: #FAF7F2; }
+.gp-hero .ims-intro { color: #B5ADA3; } /* lighter than #8A7E74 so it passes AA on ebony */
+
+.gp-main { background: #FAF7F2; padding: 3rem 0 6rem; }
+.gp-main .ims-wrap { max-width: 80rem; }
+.gp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.gp-grid a { aspect-ratio: 1; cursor: zoom-in; }
+.gp-grid img { object-position: 50% 35%; } /* keeps faces in frame when portraits are cropped square */
+
+.gp-foot { padding: 3rem 0; background: #1a1a1a; border-top: 1px solid #C4A26510; }
+.gp-foot-row { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.gp-foot-brand { display: flex; align-items: center; gap: 0.75rem; font: 400 0.875rem/1.25rem 'Playfair Display', serif; color: #FAF7F2; }
+.gp-foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+.gp-foot-links a { font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: #8A7E74; }
+.gp-foot-links a:hover, .gp-foot-links a[aria-current] { color: #C4A265; }
+.gp-foot-note { margin: 2rem 0 0; padding-top: 2rem; border-top: 1px solid #C4A26508; text-align: center; font-size: 0.75rem; line-height: 1rem; color: #8A7E74; }
+
+@media (min-width: 640px) {
+  .gp-nav-in { padding: 0 2.5rem; }
+  .gp-grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .gp-foot-row { flex-direction: row; }
+}
+@media (min-width: 1100px) { /* 7 links + button need a little more room than the homepage's 1024px */
+  .gp-grid { grid-template-columns: repeat(4, 1fr); }
+  .js .gp-burger { display: none; }
+  .gp-menu, .js .gp-nav:not(.open) .gp-menu {
+    display: flex; align-items: center; gap: 1.75rem; flex-basis: auto; padding: 0;
+  }
+  .gp-menu a { margin: 0; padding: 0; font-size: 11px; line-height: 1.5; letter-spacing: 0.18em; }
+  .gp-menu .gp-cta { margin: 0 0 0 0.75rem; padding: 0.75rem 1.5rem; font-size: 11px; }
+}
+
+/* ---------- Lightbox ---------- */
+.gp-lb {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+  max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgba(15, 15, 15, 0.97); color: #FAF7F2; overflow: hidden;
+  overscroll-behavior: contain; touch-action: pan-y pinch-zoom;
+}
+.gp-lb::backdrop { background: #0f0f0f; }
+.gp-lb figure {
+  position: absolute; inset: 3.5rem 0 4rem; margin: 0;
+  display: flex; align-items: center; justify-content: center; cursor: zoom-out;
+}
+.gp-lb img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: default; }
+.gp-lb figcaption, .gp-lb-count {
+  position: absolute; margin: 0; font-size: 0.8125rem; line-height: 1.4; color: #D4CFC7;
+}
+.gp-lb figcaption { top: 100%; left: 1rem; right: 1rem; padding-top: 0.75rem; text-align: center; cursor: default; }
+.gp-lb-count { top: 0; left: 1.25rem; line-height: 3.5rem; letter-spacing: 0.1em; }
+.gp-lb button {
+  position: absolute; z-index: 1; width: 2.75rem; height: 2.75rem; padding: 0; border: 0;
+  border-radius: 50%; background: rgba(26, 26, 26, 0.7); color: #FAF7F2; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.gp-lb button:hover { background: #C4A265; color: #1a1a1a; }
+.gp-lb-close { top: 0.375rem; right: 0.5rem; }
+.gp-lb-prev, .gp-lb-next { top: 50%; margin-top: -1.375rem; }
+.gp-lb-prev { left: 0.5rem; }
+.gp-lb-next { right: 0.5rem; }
+@media (min-width: 768px) {
+  .gp-lb figure { left: 4.5rem; right: 4.5rem; }
+  .gp-lb-prev { left: 1rem; }
+  .gp-lb-next { right: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ims-strip img, .gp-grid img { transition: transform 0.5s; }
+  .ims-strip a:hover img, .gp-grid a:hover img { transform: scale(1.04); }
+  .ims-btn { transition: transform 0.5s; }
+  .ims-btn:hover { transform: scale(1.05); }
+  .gp-menu a, .gp-foot-links a { transition: color 0.3s; }
+  .gp-lb[open] { animation: gp-fade 0.2s; }
+  @keyframes gp-fade { from { opacity: 0; } }
+}
+
+/* Homepage only: with the extra Gallery link the React nav wraps just above its 1024px
+   breakpoint, so keep labels on one line and tighten the gap until there is room. */
+#root nav .lg\:flex a { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1099px) {
+  #root nav .lg\:flex { gap: 1rem; }
+}
+
+/* Homepage only: keep the static Photos section hidden until home-photos.js has moved it
+   into the page, so it never flashes above the React content while that loads. */
+body > .ims-photos { display: none; }
